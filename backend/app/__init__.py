@@ -1,0 +1,1 @@
+"""EduWeave backend package."""
