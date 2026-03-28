@@ -37,9 +37,18 @@ DEPARTMENTS = [
 ]
 
 
-def make_email(prefix: str, code: str, slug: str) -> str:
-    token = slug.lower().replace(' ', '.').replace("'", "")
-    return f"{prefix}.{code.lower()}.{token}@eduweave.com"
+def make_hod_email(code: str) -> str:
+    return f"{code.lower()}hod@example.com"
+
+
+def make_faculty_email(code: str, full_name: str) -> str:
+    first_name = full_name.split()[0].lower().replace("'", "")
+    return f"{first_name}{code.lower()}@example.com"
+
+
+def make_student_email(full_name: str) -> str:
+    first_name = full_name.split()[0].lower().replace("'", "")
+    return f"student{first_name}@example.com"
 
 
 def seed():
@@ -60,7 +69,7 @@ def seed():
             db.add(department)
             db.flush()
 
-            hod = User(full_name=spec["hod"], email=f"hod.{spec['code'].lower()}@eduweave.com", password_hash=hash_password("Hod@12345"), role="hod", department_id=department.id)
+            hod = User(full_name=spec["hod"], email=make_hod_email(spec["code"]), password_hash=hash_password("hod@123"), role="hod", department_id=department.id)
             db.add(hod)
             db.flush()
 
@@ -79,20 +88,20 @@ def seed():
 
             faculty_users = []
             for name in spec["faculty"]:
-                faculty = User(full_name=f"Prof. {name}", email=make_email("faculty", spec["code"], name), password_hash=hash_password("Faculty@123"), role="faculty", department_id=department.id)
+                faculty = User(full_name=f"Prof. {name}", email=make_faculty_email(spec["code"], name), password_hash=hash_password("Faculty@123"), role="faculty", department_id=department.id)
                 db.add(faculty)
                 db.flush()
                 faculty_users.append(faculty)
 
             students_a = []
             for index, name in enumerate(spec["students_a"], start=1):
-                student = User(full_name=name, email=make_email("student", spec["code"], f"a{index}.{name}"), password_hash=hash_password("Student@123"), role="student", department_id=department.id, section_id=section_a.id, semester=5, usn=f"EW25{spec['code']}A{index:02d}")
+                student = User(full_name=name, email=make_student_email(name), password_hash=hash_password("Student@123"), role="student", department_id=department.id, section_id=section_a.id, semester=5, usn=f"EW25{spec['code']}A{index:02d}")
                 db.add(student)
                 db.flush()
                 students_a.append(student)
             students_b = []
             for index, name in enumerate(spec["students_b"], start=1):
-                student = User(full_name=name, email=make_email("student", spec["code"], f"b{index}.{name}"), password_hash=hash_password("Student@123"), role="student", department_id=department.id, section_id=section_b.id, semester=5, usn=f"EW25{spec['code']}B{index:02d}")
+                student = User(full_name=name, email=make_student_email(name), password_hash=hash_password("Student@123"), role="student", department_id=department.id, section_id=section_b.id, semester=5, usn=f"EW25{spec['code']}B{index:02d}")
                 db.add(student)
                 db.flush()
                 students_b.append(student)

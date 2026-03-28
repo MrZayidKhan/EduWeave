@@ -6,9 +6,9 @@ import { useAuth } from '../hooks/useAuth'
 
 const quickLogins = [
   { role: 'Admin', email: 'admin@eduweave.com', password: 'Admin@123', path: '/admin' },
-  { role: 'HOD', email: 'hod.cse@eduweave.com', password: 'Hod@12345', path: '/hod' },
-  { role: 'Faculty', email: 'faculty.cse.arjun.menon@eduweave.com', password: 'Faculty@123', path: '/faculty/attendance' },
-  { role: 'Student', email: 'student.cse.a1.aarav.sharma@eduweave.com', password: 'Student@123', path: '/student' },
+  { role: 'HOD', email: 'csehod@example.com', password: 'hod@123', path: '/hod' },
+  { role: 'Faculty', email: 'arjuncse@example.com', password: 'Faculty@123', path: '/faculty/attendance' },
+  { role: 'Student', email: 'studentaarav@example.com', password: 'Student@123', path: '/student' },
 ]
 
 export default function LoginPage() {

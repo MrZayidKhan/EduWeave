@@ -5,27 +5,29 @@ This file reflects the current `backend/seed.py` dataset.
 ## Core Accounts
 
 - Admin: `admin@eduweave.com` / `Admin@123`
-- CSE HOD: `hod.cse@eduweave.com` / `Hod@12345`
-- ECE HOD: `hod.ece@eduweave.com` / `Hod@12345`
-- ME HOD: `hod.me@eduweave.com` / `Hod@12345`
+- CSE HOD: `csehod@example.com` / `hod@123`
+- ECE HOD: `ecehod@example.com` / `hod@123`
+- ME HOD: `mehod@example.com` / `hod@123`
 
 ## Faculty Quick Login Examples
 
-- `faculty.cse.arjun.menon@eduweave.com` / `Faculty@123`
-- `faculty.ece.pranav.shetty@eduweave.com` / `Faculty@123`
-- `faculty.me.vikram.sethi@eduweave.com` / `Faculty@123`
+- `arjuncse@example.com` / `Faculty@123`
+- `pranavece@example.com` / `Faculty@123`
+- `vikramme@example.com` / `Faculty@123`
 
 ## Student Quick Login Examples
 
-- `student.cse.a1.aarav.sharma@eduweave.com` / `Student@123`
-- `student.ece.a1.om.prakash@eduweave.com` / `Student@123`
-- `student.me.b1.deep.patel@eduweave.com` / `Student@123`
+- `studentaarav@example.com` / `Student@123`
+- `studentom@example.com` / `Student@123`
+- `studentdeep@example.com` / `Student@123`
 
 ## Departments / Branches
 
-- `CSE` -> Computer Science and Engineering
-- `ECE` -> Electronics and Communication Engineering
-- `ME` -> Mechanical Engineering
+| Code | Department | HOD Login |
+| --- | --- | --- |
+| CSE | Computer Science and Engineering | `csehod@example.com` |
+| ECE | Electronics and Communication Engineering | `ecehod@example.com` |
+| ME | Mechanical Engineering | `mehod@example.com` |
 
 ## Seed Structure
 
@@ -45,14 +47,15 @@ To support the simplified HOD assignment experience, the seed intentionally star
 - one subject-section assignment for Section B
 - remaining faculty, subjects, and sections stay visible as unassigned options for HOD testing
 
-## Important Notes
+## Email and Password Rules
 
-- Faculty passwords are always `Faculty@123`
-- Student passwords are always `Student@123`
-- Student emails follow this pattern:
-  `student.<branch>.<section><index>.<full-name>@eduweave.com`
-- Faculty emails follow this pattern:
-  `faculty.<branch>.<full-name>@eduweave.com`
+- Admin stays fixed as `admin@eduweave.com` / `Admin@123`
+- HOD emails follow: `{dept}hod@example.com`
+- HOD password is always `hod@123`
+- Faculty emails follow: `{firstname}{dept}@example.com`
+- Faculty password is always `Faculty@123`
+- Student emails follow: `student{firstname}@example.com`
+- Student password is always `Student@123`
 
 ## Best Test Accounts
 
@@ -62,12 +65,40 @@ To support the simplified HOD assignment experience, the seed intentionally star
 
 ### HOD
 
-- `hod.cse@eduweave.com`
+- `csehod@example.com`
 
 ### Faculty
 
-- `faculty.cse.arjun.menon@eduweave.com`
+- `arjuncse@example.com`
 
 ### Student
 
-- `student.cse.a1.aarav.sharma@eduweave.com`
+- `studentaarav@example.com`
+
+## Full Named Reference
+
+### HODs
+
+| Department | Name | Email |
+| --- | --- | --- |
+| CSE | Dr. Meera Srinivasan | `csehod@example.com` |
+| ECE | Dr. Radhika Sen | `ecehod@example.com` |
+| ME | Dr. Harish Narayan | `mehod@example.com` |
+
+### Faculty Examples
+
+| Department | Name | Email |
+| --- | --- | --- |
+| CSE | Prof. Arjun Menon | `arjuncse@example.com` |
+| CSE | Prof. Kavya Rao | `kavyacse@example.com` |
+| ECE | Prof. Pranav Shetty | `pranavece@example.com` |
+| ME | Prof. Vikram Sethi | `vikramme@example.com` |
+
+### Student Examples
+
+| Department | Section | Name | Email |
+| --- | --- | --- | --- |
+| CSE | A | Aarav Sharma | `studentaarav@example.com` |
+| CSE | B | Kiran Das | `studentkiran@example.com` |
+| ECE | A | Om Prakash | `studentom@example.com` |
+| ME | B | Deep Patel | `studentdeep@example.com` |

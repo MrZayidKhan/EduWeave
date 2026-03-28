@@ -223,9 +223,9 @@ See [SEEDED_DATA.md](./SEEDED_DATA.md) for the latest dataset.
 Quick examples:
 
 - Admin: `admin@eduweave.com` / `Admin@123`
-- HOD: `hod.cse@eduweave.com` / `Hod@12345`
-- Faculty: `faculty.cse.arjun.menon@eduweave.com` / `Faculty@123`
-- Student: `student.cse.a1.aarav.sharma@eduweave.com` / `Student@123`
+- HOD: `csehod@example.com` / `hod@123`
+- Faculty: `arjuncse@example.com` / `Faculty@123`
+- Student: `studentaarav@example.com` / `Student@123`
 
 ## 9. Basic Verification Checklist
 
