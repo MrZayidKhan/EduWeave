@@ -23,3 +23,4 @@ class User(Base):
     faculty_assignments = relationship("FacultyAssignment", back_populates="faculty")
     audit_logs = relationship("AuditLog", back_populates="user")
     marks = relationship("InternalMark", foreign_keys="InternalMark.student_id", back_populates="student")
+    faculty_marks = relationship("InternalMark", foreign_keys="InternalMark.faculty_id", back_populates="faculty")

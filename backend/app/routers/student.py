@@ -1,14 +1,19 @@
 from fastapi import APIRouter, Depends
+from fastapi.responses import Response
 from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import require_role
 from app.models import AttendanceRecord, AttendanceSession, InternalMark, Subject, User
-from app.schemas.student import StudentAttendanceItem, StudentDashboardCard, StudentMarkItem
+from app.schemas.student import LowAttendanceItem, StudentAttendanceItem, StudentDashboardCard, StudentMarkItem
+from app.services.reports import build_filename, build_pdf_bytes, build_student_report_lines
 
 
 router = APIRouter(prefix="/student", tags=["student"])
+
+
+LOW_ATTENDANCE_THRESHOLD = 75
 
 
 def compute_attendance(db: Session, student_id: int):
@@ -44,6 +49,11 @@ def student_dashboard(
     marks = list(db.scalars(select(InternalMark).where(InternalMark.student_id == student.id)))
     attendance_items = compute_attendance(db, student.id)
     attendance_average = round(sum(item.attendance_percentage for item in attendance_items) / len(attendance_items), 2) if attendance_items else 0
+    low_attendance_subjects = [
+        LowAttendanceItem(subject_code=item.subject_code, subject_name=item.subject_name, attendance_percentage=item.attendance_percentage)
+        for item in attendance_items
+        if item.attendance_percentage < LOW_ATTENDANCE_THRESHOLD
+    ]
 
     semester_marks = [m for m in marks if student.semester is None or m.subject.semester == student.semester]
     total_subjects = len(semester_marks)
@@ -67,6 +77,8 @@ def student_dashboard(
         passed_subjects=passed_subjects,
         sgpa=sgpa,
         cgpa=cgpa,
+        has_low_attendance=bool(low_attendance_subjects) or attendance_average < LOW_ATTENDANCE_THRESHOLD,
+        low_attendance_subjects=low_attendance_subjects,
     )
 
 
@@ -104,3 +116,15 @@ def student_attendance(
     student: User = Depends(require_role("student")),
 ):
     return compute_attendance(db, student.id)
+
+
+@router.get("/report")
+def student_report(
+    db: Session = Depends(get_db),
+    student: User = Depends(require_role("student")),
+):
+    title, lines = build_student_report_lines(db, student)
+    pdf_bytes = build_pdf_bytes(title, lines)
+    filename = build_filename("student-report", student.full_name)
+    headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
+    return Response(content=pdf_bytes, media_type="application/pdf", headers=headers)

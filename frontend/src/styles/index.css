@@ -3,15 +3,24 @@
 @tailwind utilities;
 
 :root {
-  color: #07111f;
-  background: #f8f4ec;
+  color: #0b1324;
+  background: #f6efe4;
   font-family: 'Manrope', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-image: radial-gradient(circle at top left, rgba(15, 118, 110, 0.35), transparent 32%), radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.18), transparent 30%), linear-gradient(145deg, #f8f4ec 0%, #fdfcf8 55%, #e8f5f0 100%);
+  background-image:
+    radial-gradient(circle at 12% 12%, rgba(111, 134, 255, 0.22), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(11, 143, 140, 0.16), transparent 26%),
+    radial-gradient(circle at 82% 86%, rgba(242, 140, 40, 0.16), transparent 24%),
+    linear-gradient(145deg, #f6efe4 0%, #f8fbff 46%, #eef8f6 100%);
+  background-attachment: fixed;
 }
 
 * {
@@ -25,11 +34,62 @@ textarea {
   font: inherit;
 }
 
+button {
+  transition: transform 180ms ease, box-shadow 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(23, 50, 77, 0.72) 50%),
+    linear-gradient(135deg, rgba(23, 50, 77, 0.72) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(50% - 3px),
+    calc(100% - 14px) calc(50% - 3px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 3rem;
+}
+
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(22, 50, 79, 0.22);
+  background: rgba(23, 50, 77, 0.25);
   border-radius: 9999px;
+}
+
+@layer components {
+  .ew-input {
+    @apply w-full rounded-[22px] border border-white/70 bg-white/78 px-4 py-3 text-sm text-ink shadow-sm outline-none backdrop-blur transition duration-200 focus:border-aurora focus:bg-white focus:shadow-glass;
+  }
+
+  .ew-btn-primary {
+    @apply rounded-[22px] bg-dusk px-4 py-3 font-semibold text-white shadow-glass hover:bg-[#102a43];
+  }
+
+  .ew-btn-secondary {
+    @apply rounded-[22px] bg-tide px-4 py-3 font-semibold text-white shadow-glass hover:bg-[#087571];
+  }
+
+  .ew-btn-accent {
+    @apply rounded-[22px] bg-coral px-4 py-3 font-semibold text-white shadow-glass hover:bg-[#de7a17];
+  }
+
+  .ew-surface {
+    @apply rounded-[30px] border border-white/65 bg-white/72 shadow-glass backdrop-blur-xl;
+  }
+
+  .ew-badge {
+    @apply inline-flex items-center rounded-full border border-dusk/10 bg-white/65 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-dusk/70;
+  }
 }

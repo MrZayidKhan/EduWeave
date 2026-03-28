@@ -32,4 +32,5 @@ class InternalMark(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     student = relationship("User", foreign_keys=[student_id], back_populates="marks")
+    faculty = relationship("User", foreign_keys=[faculty_id], back_populates="faculty_marks")
     subject = relationship("Subject", back_populates="marks")

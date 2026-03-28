@@ -1,6 +1,12 @@
 from pydantic import BaseModel
 
 
+class LowAttendanceItem(BaseModel):
+    subject_code: str
+    subject_name: str
+    attendance_percentage: float
+
+
 class StudentDashboardCard(BaseModel):
     attendance_percentage: float
     eligible_subjects: int
@@ -8,6 +14,8 @@ class StudentDashboardCard(BaseModel):
     passed_subjects: int
     sgpa: float
     cgpa: float
+    has_low_attendance: bool
+    low_attendance_subjects: list[LowAttendanceItem]
 
 
 class StudentMarkItem(BaseModel):

@@ -1,6 +1,8 @@
 from io import BytesIO
+from typing import Literal
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi.responses import Response
 from openpyxl import load_workbook
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -15,6 +17,7 @@ from app.schemas.auth import UserSummary
 from app.services.analytics import build_analytics
 from app.services.audit import log_audit
 from app.services.marks import recompute_mark
+from app.services.reports import build_admin_report_lines, build_filename, build_pdf_bytes
 
 
 router = APIRouter(prefix="/admin", tags=["admin"])
@@ -61,10 +64,14 @@ def wrap_role_payload(role: str, payload: RoleBasedUserCreate) -> UserCreate:
     return UserCreate(full_name=payload.full_name, email=payload.email, password=payload.password, role=role, department_id=payload.department_id, section_id=payload.section_id, semester=payload.semester, usn=payload.usn)
 
 
-def apply_see_mark(db: Session, payload: SeeMarksCreate, admin: User):
+def apply_see_mark(db: Session, payload: SeeMarksCreate, admin: User, *, department_id: int | None = None):
     mark = db.scalar(select(InternalMark).where(InternalMark.student_id == payload.student_id, InternalMark.subject_id == payload.subject_id))
-    if not mark or not db.get(Subject, payload.subject_id):
+    subject = db.get(Subject, payload.subject_id)
+    student = db.get(User, payload.student_id)
+    if not mark or not subject or not student:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Student mark record not found")
+    if department_id is not None and (student.department_id != department_id or subject.department_id != department_id):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Student or subject does not belong to the selected branch")
     if not mark.eligible_for_see:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Student is not eligible for SEE")
     old_value = {"see": mark.see, "see_scaled": mark.see_scaled, "final_total": mark.final_total, "is_pass": mark.is_pass}
@@ -116,7 +123,15 @@ def bulk_upload_users(role: str, file: UploadFile = File(...), db: Session = Dep
         if not any(row):
             continue
         try:
-            payload = RoleBasedUserCreate(full_name=str(row[0]).strip(), email=str(row[1]).strip(), password=str(row[2]), department_id=int(row[3]) if row[3] is not None else None, section_id=int(row[4]) if role == "student" and row[4] is not None else None, semester=int(row[5]) if role == "student" and row[5] is not None else None, usn=str(row[6]).strip() if role == "student" and row[6] is not None else None)
+            payload = RoleBasedUserCreate(
+                full_name=str(row[0]).strip(),
+                email=str(row[1]).strip(),
+                password=str(row[2]),
+                department_id=int(row[3]) if row[3] is not None else None,
+                section_id=int(row[4]) if role == "student" and row[4] is not None else None,
+                semester=int(row[5]) if role == "student" and row[5] is not None else None,
+                usn=str(row[6]).strip() if role == "student" and row[6] is not None else None,
+            )
             create_user_record(db, wrap_role_payload(role, payload), admin)
             db.commit()
             success += 1
@@ -134,7 +149,14 @@ def enter_see_marks(payload: SeeMarksCreate, db: Session = Depends(get_db), admi
 
 
 @router.post("/marks/see/upload", response_model=BulkUploadResponse)
-def bulk_upload_see_marks(file: UploadFile = File(...), db: Session = Depends(get_db), admin: User = Depends(require_role("admin"))):
+def bulk_upload_see_marks(
+    file: UploadFile = File(...),
+    department_id: int | None = Form(None),
+    db: Session = Depends(get_db),
+    admin: User = Depends(require_role("admin")),
+):
+    if department_id is not None and not db.get(Department, department_id):
+        raise HTTPException(status_code=400, detail="Selected branch was not found")
     if not file.filename.lower().endswith(".xlsx"):
         raise HTTPException(status_code=400, detail="Only .xlsx files are supported")
     workbook = load_workbook(filename=BytesIO(file.file.read()), data_only=True)
@@ -150,7 +172,7 @@ def bulk_upload_see_marks(file: UploadFile = File(...), db: Session = Depends(ge
             continue
         try:
             payload = SeeMarksCreate(student_id=int(row[0]), subject_id=int(row[1]), see=float(row[2]))
-            apply_see_mark(db, payload, admin)
+            apply_see_mark(db, payload, admin, department_id=department_id)
             db.commit()
             success += 1
         except Exception as exc:
@@ -160,9 +182,39 @@ def bulk_upload_see_marks(file: UploadFile = File(...), db: Session = Depends(ge
 
 
 @router.get("/analytics", response_model=AnalyticsSummary)
-def admin_analytics(department_id: int | None = None, section_id: int | None = None, db: Session = Depends(get_db), admin: User = Depends(require_role("admin"))):
+def admin_analytics(
+    department_id: int | None = None,
+    section_id: int | None = None,
+    faculty_id: int | None = None,
+    db: Session = Depends(get_db),
+    admin: User = Depends(require_role("admin")),
+):
     _ = admin
-    return build_analytics(db, department_id=department_id, section_id=section_id)
+    return build_analytics(db, department_id=department_id, section_id=section_id, faculty_id=faculty_id)
+
+
+@router.get("/report")
+def admin_report(
+    scope: Literal["department", "section", "faculty"] = "department",
+    department_id: int | None = None,
+    section_id: int | None = None,
+    faculty_id: int | None = None,
+    db: Session = Depends(get_db),
+    admin: User = Depends(require_role("admin")),
+):
+    _ = admin
+    if scope == "department" and not department_id:
+        raise HTTPException(status_code=400, detail="Department report requires department_id")
+    if scope == "section" and not section_id:
+        raise HTTPException(status_code=400, detail="Section report requires section_id")
+    if scope == "faculty" and not faculty_id:
+        raise HTTPException(status_code=400, detail="Faculty report requires faculty_id")
+    title, lines = build_admin_report_lines(db, scope=scope, department_id=department_id, section_id=section_id, faculty_id=faculty_id)
+    pdf_bytes = build_pdf_bytes(title, lines)
+    slug = f"{scope}-{department_id or section_id or faculty_id or 'all'}"
+    filename = build_filename("admin-report", slug)
+    headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
+    return Response(content=pdf_bytes, media_type="application/pdf", headers=headers)
 
 
 @router.get("/audit", response_model=list[AuditLogResponse])

@@ -1,15 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import api from '../../api/client'
+import InlineAlert from '../../components/InlineAlert'
 import Panel from '../../components/Panel'
 import StatCard from '../../components/StatCard'
 import AppShell from '../../layouts/AppShell'
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob)
+  const anchor = document.createElement('a')
+  anchor.href = url
+  anchor.download = filename
+  document.body.appendChild(anchor)
+  anchor.click()
+  anchor.remove()
+  URL.revokeObjectURL(url)
+}
 
 export default function StudentDashboard() {
   const [dashboard, setDashboard] = useState(null)
   const [marks, setMarks] = useState([])
   const [attendance, setAttendance] = useState([])
-  const [error, setError] = useState('')
+  const [alert, setAlert] = useState(null)
 
   useEffect(() => {
     async function load() {
@@ -23,18 +35,38 @@ export default function StudentDashboard() {
         setMarks(marksRes.data)
         setAttendance(attendanceRes.data)
       } catch (err) {
-        setError(err.message)
+        setAlert({ type: 'error', title: 'Dashboard load failed', message: err.message })
       }
     }
     load()
   }, [])
 
+  const lowAttendanceMessage = useMemo(() => {
+    if (!dashboard?.has_low_attendance) return null
+    if (dashboard.low_attendance_subjects?.length) {
+      return `${dashboard.low_attendance_subjects.map((item) => `${item.subject_name} (${item.attendance_percentage}%)`).join(', ')} need attention.`
+    }
+    return `Your overall attendance is ${dashboard?.attendance_percentage ?? 0}%, which is below the 75% threshold.`
+  }, [dashboard])
+
+  async function downloadReport() {
+    try {
+      const { data } = await api.get('/student/report', { responseType: 'blob' })
+      downloadBlob(data, 'student-report.pdf')
+      setAlert({ type: 'success', title: 'Report downloaded', message: 'Your student report PDF was downloaded successfully.' })
+    } catch (err) {
+      setAlert({ type: 'error', title: 'Report download failed', message: err.message })
+    }
+  }
+
   return (
     <AppShell
       title="Student Dashboard"
-      subtitle="Track attendance, internal calculations, SEE eligibility, final results, and GPA metrics without needing to ask the department office."
+      subtitle="Track attendance, internal calculations, SEE eligibility, results, GPA metrics, and report downloads from one place."
     >
-      {error ? <div className="rounded-3xl bg-red-50 px-4 py-3 text-red-600">{error}</div> : null}
+      <InlineAlert {...alert} />
+      {dashboard?.has_low_attendance ? <InlineAlert type="error" title="Low attendance alert" message={lowAttendanceMessage} /> : null}
+
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
         <StatCard title="Attendance" value={`${dashboard?.attendance_percentage ?? 0}%`} helper="Average across subjects" />
         <StatCard title="Eligible" value={`${dashboard?.eligible_subjects ?? 0}/${dashboard?.total_subjects ?? 0}`} helper="SEE eligibility" />
@@ -42,6 +74,13 @@ export default function StudentDashboard() {
         <StatCard title="SGPA" value={dashboard?.sgpa ?? 0} helper="Current semester" />
         <StatCard title="CGPA" value={dashboard?.cgpa ?? 0} helper="Cumulative" />
       </div>
+
+      <Panel title="Student Report" subtitle="Download a PDF summary with marks, attendance, totals, results, SGPA, and CGPA.">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-3xl bg-sand/80 px-4 py-3 text-sm text-dusk/75">The report includes subject-wise marks, attendance percentages, totals, pass/fail status, and GPA metrics.</div>
+          <button className="rounded-2xl bg-dusk px-4 py-3 font-semibold text-white" onClick={downloadReport}>Download Report</button>
+        </div>
+      </Panel>
 
       <Panel title="Marks Overview" subtitle="Internal 1 is out of 15, Internal 2 and 3 are out of 30, ABA is out of 10, SEE is out of 100. Scaling is reflected below.">
         <div className="overflow-x-auto">
@@ -79,10 +118,10 @@ export default function StudentDashboard() {
         </div>
       </Panel>
 
-      <Panel title="Attendance" subtitle="Session-wise attendance is aggregated by subject.">
+      <Panel title="Attendance" subtitle="Session-wise attendance is aggregated by subject, with low-attendance subjects surfaced clearly.">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {attendance.map((item) => (
-            <div key={item.subject_code} className="rounded-3xl border border-dusk/10 bg-sand p-5">
+            <div key={item.subject_code} className={`rounded-3xl border p-5 ${item.attendance_percentage < 75 ? 'border-red-200 bg-red-50/70' : 'border-dusk/10 bg-sand/80'}`}>
               <p className="font-semibold text-ink">{item.subject_name}</p>
               <p className="text-sm text-dusk/65">{item.subject_code}</p>
               <div className="mt-4 flex items-end justify-between">

@@ -7,7 +7,7 @@ import StatCard from '../../components/StatCard'
 import { useCatalog } from '../../hooks/useCatalog'
 import AppShell from '../../layouts/AppShell'
 
-const inputClass = 'w-full rounded-2xl border border-dusk/10 bg-white px-4 py-3 text-sm outline-none transition focus:border-tide'
+const inputClass = 'ew-input'
 
 export default function FacultyAttendancePage() {
   const { catalog, refresh } = useCatalog()
@@ -58,7 +58,7 @@ export default function FacultyAttendancePage() {
   }
 
   return (
-    <AppShell title="Faculty Attendance" subtitle="Create a session, load the assigned class, mark attendance, and finalize the session when complete.">
+    <AppShell title="Faculty Attendance" subtitle="Create a session, load the assigned class, mark attendance, and finalize the session with a cleaner guided workflow.">
       <InlineAlert {...alert} />
       <div className="grid gap-4 md:grid-cols-3">
         <StatCard title="Assignments" value={catalog.assignments.length} helper="Your available class mappings" />
@@ -69,14 +69,14 @@ export default function FacultyAttendancePage() {
         <form className="grid gap-4 md:grid-cols-3" onSubmit={createSession}>
           <select className={inputClass} value={assignmentId} onChange={(e) => setAssignmentId(e.target.value)}><option value="">Select Assignment</option>{catalog.assignments.map((item) => <option key={item.id} value={item.id}>{item.subject_name} - Section {item.section_name}</option>)}</select>
           <input className={inputClass} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-          <button className="rounded-2xl bg-dusk px-4 py-3 font-semibold text-white">Create Session</button>
+          <button className="ew-btn-primary">Create Session</button>
         </form>
       </Panel>
       <Panel title="Step 2 and 3: Load Students and Mark Attendance" subtitle="Choose a session and mark each student present or absent.">
         <div className="space-y-4">
           <select className={inputClass} value={sessionId} onChange={(e) => setSessionId(e.target.value)}><option value="">Select Session</option>{catalog.attendance_sessions.map((item) => <option key={item.id} value={item.id}>{item.date} - {item.subject_name} - Section {item.section_name}{item.is_finalized ? ' - Finalized' : ''}</option>)}</select>
-          <div className="space-y-3">{students.map((student) => <div key={student.id} className="flex items-center justify-between rounded-2xl border border-dusk/10 bg-sand px-4 py-3"><span className="font-medium text-ink">{student.full_name}</span><select className="rounded-xl border border-dusk/10 bg-white px-3 py-2" value={statuses[student.id] || 'present'} onChange={(e) => setStatuses({ ...statuses, [student.id]: e.target.value })} disabled={session?.is_finalized}><option value="present">Present</option><option value="absent">Absent</option></select></div>)}</div>
-          <div className="flex flex-wrap gap-3"><button className="rounded-2xl bg-tide px-4 py-3 font-semibold text-white" onClick={saveAttendance} disabled={session?.is_finalized}>Save Attendance</button><button className="rounded-2xl bg-coral px-4 py-3 font-semibold text-white" onClick={finalizeSession} disabled={!sessionId || session?.is_finalized}>Finalize Session</button></div>
+          <div className="grid gap-3 md:grid-cols-2">{students.map((student) => <div key={student.id} className="rounded-[24px] border border-white/60 bg-white/74 px-4 py-4 shadow-sm backdrop-blur"><div className="flex items-center justify-between gap-3"><div><span className="font-medium text-ink">{student.full_name}</span><p className="text-xs text-dusk/62">{student.usn || 'No USN'} � Section {student.section_name}</p></div><select className="ew-input max-w-[160px]" value={statuses[student.id] || 'present'} onChange={(e) => setStatuses({ ...statuses, [student.id]: e.target.value })} disabled={session?.is_finalized}><option value="present">Present</option><option value="absent">Absent</option></select></div></div>)}</div>
+          <div className="flex flex-wrap gap-3"><button className="ew-btn-secondary" onClick={saveAttendance} disabled={session?.is_finalized}>Save Attendance</button><button className="ew-btn-accent" onClick={finalizeSession} disabled={!sessionId || session?.is_finalized}>Finalize Session</button></div>
         </div>
       </Panel>
     </AppShell>
