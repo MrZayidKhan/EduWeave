@@ -64,9 +64,9 @@ def make_faculty_email(code: str, full_name: str) -> str:
     return f"{first_name}{code.lower()}@example.com"
 
 
-def make_student_email(full_name: str) -> str:
+def make_student_email(code: str, full_name: str) -> str:
     first_name = full_name.split()[0].lower().replace("'", "")
-    return f"student{first_name}@example.com"
+    return f"student{first_name}{code.lower()}@example.com"
 
 
 def generate_mark_values(section_name: str, student_index: int, subject_index: int):
@@ -143,7 +143,7 @@ def seed():
                 for index, name in enumerate(student_names, start=1):
                     student = User(
                         full_name=name,
-                        email=make_student_email(name),
+                        email=make_student_email(spec["code"], name),
                         password_hash=hash_password("Student@123"),
                         role="student",
                         department_id=department.id,

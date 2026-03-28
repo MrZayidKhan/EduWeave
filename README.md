@@ -284,7 +284,7 @@ Endpoint:
 - ECE HOD: `ecehod@example.com` / `hod@123`
 - ME HOD: `mehod@example.com` / `hod@123`
 - Faculty example: `arjuncse@example.com` / `Faculty@123`
-- Student example: `studentaarav@example.com` / `Student@123`
+- Student example: `studentaaravcse@example.com` / `Student@123`
 
 See [SEEDED_DATA.md](./SEEDED_DATA.md) for more seeded examples and naming patterns.
 

@@ -70,7 +70,7 @@ select {
 
 @layer components {
   .ew-input {
-    @apply w-full rounded-[22px] border border-white/70 bg-white/78 px-4 py-3 text-sm text-ink shadow-sm outline-none backdrop-blur transition duration-200 focus:border-aurora focus:bg-white focus:shadow-glass;
+    @apply w-full rounded-[22px] border border-white/70 bg-white/80 px-4 py-3 text-sm text-ink shadow-sm outline-none backdrop-blur transition duration-200 focus:border-aurora focus:bg-white focus:shadow-glass;
   }
 
   .ew-btn-primary {
@@ -86,10 +86,10 @@ select {
   }
 
   .ew-surface {
-    @apply rounded-[30px] border border-white/65 bg-white/72 shadow-glass backdrop-blur-xl;
+    @apply rounded-[30px] border border-white/70 bg-white/70 shadow-glass backdrop-blur-xl;
   }
 
   .ew-badge {
-    @apply inline-flex items-center rounded-full border border-dusk/10 bg-white/65 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-dusk/70;
+    @apply inline-flex items-center rounded-full border border-dusk/10 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-dusk/70;
   }
 }

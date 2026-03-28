@@ -77,8 +77,8 @@ export default function StudentDashboard() {
 
       <Panel title="Student Report" subtitle="Download a PDF summary with marks, attendance, totals, results, SGPA, and CGPA.">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="rounded-3xl bg-sand/80 px-4 py-3 text-sm text-dusk/75">The report includes subject-wise marks, attendance percentages, totals, pass/fail status, and GPA metrics.</div>
-          <button className="rounded-2xl bg-dusk px-4 py-3 font-semibold text-white" onClick={downloadReport}>Download Report</button>
+          <div className="rounded-3xl bg-sand px-4 py-3 text-sm text-dusk/70">The report includes subject-wise marks, attendance percentages, totals, pass/fail status, and GPA metrics.</div>
+          <button className="ew-btn-primary" onClick={downloadReport}>Download Report</button>
         </div>
       </Panel>
 
@@ -86,7 +86,7 @@ export default function StudentDashboard() {
         <div className="overflow-x-auto">
           <table className="min-w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-dusk/10 text-dusk/65">
+              <tr className="border-b border-dusk/10 text-dusk/60">
                 <th className="px-3 py-3">Subject</th>
                 <th className="px-3 py-3">Internal Total / 50</th>
                 <th className="px-3 py-3">Eligibility</th>
@@ -121,9 +121,9 @@ export default function StudentDashboard() {
       <Panel title="Attendance" subtitle="Session-wise attendance is aggregated by subject, with low-attendance subjects surfaced clearly.">
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {attendance.map((item) => (
-            <div key={item.subject_code} className={`rounded-3xl border p-5 ${item.attendance_percentage < 75 ? 'border-red-200 bg-red-50/70' : 'border-dusk/10 bg-sand/80'}`}>
+            <div key={item.subject_code} className={`rounded-3xl border p-5 ${item.attendance_percentage < 75 ? 'border-red-200 bg-red-50' : 'border-dusk/10 bg-sand'}`}>
               <p className="font-semibold text-ink">{item.subject_name}</p>
-              <p className="text-sm text-dusk/65">{item.subject_code}</p>
+              <p className="text-sm text-dusk/60">{item.subject_code}</p>
               <div className="mt-4 flex items-end justify-between">
                 <span className="font-display text-3xl font-bold text-dusk">{item.attendance_percentage}%</span>
                 <span className="text-sm text-dusk/70">{item.attended_sessions}/{item.total_sessions} sessions</span>

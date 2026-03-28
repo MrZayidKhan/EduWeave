@@ -7,7 +7,7 @@ export default function TrendBars({ title, items, colorClass = 'bg-dusk' }) {
       <div className="mt-5 space-y-4">
         {items.map((item) => (
           <div key={item.label}>
-            <div className="mb-1 flex items-center justify-between text-sm text-dusk/75">
+            <div className="mb-1 flex items-center justify-between text-sm text-dusk/70">
               <span>{item.label}</span>
               <span>{item.value}</span>
             </div>

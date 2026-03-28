@@ -5,7 +5,7 @@ export default function DonutChart({ title, items = [] }) {
   const colors = ['#0f766e', '#f97316', '#1f3c55', '#84cc16', '#dc2626']
 
   return (
-    <div className="rounded-[28px] border border-white/70 bg-white/75 p-5 shadow-panel backdrop-blur">
+    <div className="rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-panel backdrop-blur">
       <p className="text-sm font-semibold text-ink">{title}</p>
       <div className="mt-4 flex items-center gap-5">
         <svg viewBox="0 0 120 120" className="h-32 w-32">

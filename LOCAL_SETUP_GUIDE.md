@@ -225,7 +225,7 @@ Quick examples:
 - Admin: `admin@eduweave.com` / `Admin@123`
 - HOD: `csehod@example.com` / `hod@123`
 - Faculty: `arjuncse@example.com` / `Faculty@123`
-- Student: `studentaarav@example.com` / `Student@123`
+- Student: `studentaaravcse@example.com` / `Student@123`
 
 ## 9. Basic Verification Checklist
 

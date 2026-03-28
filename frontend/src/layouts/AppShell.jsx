@@ -34,9 +34,9 @@ export default function AppShell({ title, subtitle, children }) {
           <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-white/12 to-transparent" />
           <p className="relative text-sm uppercase tracking-[0.32em] text-white/58">EduWeave</p>
           <h1 className="relative mt-3 font-display text-3xl font-bold leading-tight">Academic flow, woven together.</h1>
-          <p className="relative mt-4 text-sm leading-6 text-white/76">Reports, analytics, attendance, and marks in one polished workspace that still feels calm during a live demo.</p>
+          <p className="relative mt-4 text-sm leading-6 text-white/75">Reports, analytics, attendance, and marks in one polished workspace that still feels calm during a live demo.</p>
           <div className="relative mt-8 rounded-[28px] border border-white/12 bg-white/10 p-4 shadow-inner backdrop-blur">
-            <p className="text-sm text-white/72">Signed in as</p>
+            <p className="text-sm text-white/70">Signed in as</p>
             <p className="mt-1 text-xl font-semibold">{user?.full_name}</p>
             <p className="text-sm capitalize text-white/70">{user?.role}</p>
           </div>
@@ -45,7 +45,7 @@ export default function AppShell({ title, subtitle, children }) {
               <NavLink
                 key={item.to}
                 to={item.to}
-                className={({ isActive }) => `block rounded-[22px] px-4 py-3 text-sm font-semibold transition duration-200 ${isActive ? 'bg-white text-dusk shadow-glass' : 'bg-white/6 text-white/84 hover:bg-white/14'}`}
+                className={({ isActive }) => `block rounded-[22px] px-4 py-3 text-sm font-semibold transition duration-200 ${isActive ? 'bg-white text-dusk shadow-glass' : 'bg-white/10 text-white/80 hover:bg-white/20'}`}
               >
                 {item.label}
               </NavLink>

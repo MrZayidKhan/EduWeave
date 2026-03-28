@@ -153,7 +153,7 @@ export default function AdminUsersPage() {
             <option value="">Select Department</option>
             {catalog.departments.map((department) => <option key={department.id} value={department.id}>{department.code} - {department.name}</option>)}
           </select>
-          {selectedDepartment ? <div className="rounded-[24px] border border-tide/12 bg-mint/70 px-4 py-3 text-sm text-dusk">Selected department: <span className="font-semibold">{selectedDepartment.code} - {selectedDepartment.name}</span></div> : <div className="rounded-[24px] border border-dashed border-dusk/12 px-4 py-3 text-sm text-dusk/60">Choose a department to continue.</div>}
+          {selectedDepartment ? <div className="rounded-[24px] border border-tide/12 bg-mint px-4 py-3 text-sm text-dusk">Selected department: <span className="font-semibold">{selectedDepartment.code} - {selectedDepartment.name}</span></div> : <div className="rounded-[24px] border border-dashed border-dusk/12 px-4 py-3 text-sm text-dusk/60">Choose a department to continue.</div>}
           {selectedRole === 'student' ? <select className={inputClass} value={form.section_id} onChange={(e) => setForm({ ...form, section_id: e.target.value })}><option value="">Select Section</option>{filteredSections.map((section) => <option key={section.id} value={section.id}>Section {section.name} - Semester {section.semester}</option>)}</select> : null}
           {selectedRole === 'student' ? <input className={inputClass} placeholder="Semester" value={form.semester} onChange={(e) => setForm({ ...form, semester: e.target.value })} /> : null}
           {selectedRole === 'student' ? <input className={inputClass} placeholder="USN" value={form.usn} onChange={(e) => setForm({ ...form, usn: e.target.value })} /> : null}
@@ -161,7 +161,7 @@ export default function AdminUsersPage() {
         </form>
         <div className="mt-6 rounded-[28px] border border-dusk/10 bg-[linear-gradient(135deg,rgba(223,245,239,0.55),rgba(255,255,255,0.72))] p-5 shadow-sm">
           <p className="font-semibold text-ink">Bulk Upload Format</p>
-          <p className="mt-2 text-sm text-dusk/75">{roleMeta[selectedRole].headers.join(' | ')}</p>
+          <p className="mt-2 text-sm text-dusk/70">{roleMeta[selectedRole].headers.join(' | ')}</p>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <input className={inputClass} type="file" accept=".xlsx" onChange={(e) => setUploadFile(e.target.files?.[0] || null)} />
             <button onClick={submitBulkRoleUpload} className="ew-btn-accent">Bulk Upload {roleMeta[selectedRole].title}</button>
@@ -173,7 +173,7 @@ export default function AdminUsersPage() {
         <Panel title="SEE Marks" subtitle="Manual SEE entry now shows the selected student's department and section so the context is obvious during the demo.">
           <form className="grid gap-4" onSubmit={submitSee}>
             <select className={inputClass} value={seeForm.student_id} onChange={(e) => setSeeForm({ ...seeForm, student_id: e.target.value, subject_id: '' })}><option value="">Select Student</option>{seeStudents.map((student) => <option key={student.id} value={student.id}>{student.full_name}</option>)}</select>
-            {seeStudent ? <div className="rounded-[24px] border border-aurora/15 bg-white/70 px-4 py-3 text-sm text-dusk">Student department: <span className="font-semibold">{selectedStudentDepartment?.code} - {selectedStudentDepartment?.name}</span> | Section: <span className="font-semibold">{seeStudent.section_name || 'N/A'}</span></div> : null}
+            {seeStudent ? <div className="rounded-[24px] border border-aurora/15 bg-white/80 px-4 py-3 text-sm text-dusk">Student department: <span className="font-semibold">{selectedStudentDepartment?.code} - {selectedStudentDepartment?.name}</span> | Section: <span className="font-semibold">{seeStudent.section_name || 'N/A'}</span></div> : null}
             <select className={inputClass} value={seeForm.subject_id} onChange={(e) => setSeeForm({ ...seeForm, subject_id: e.target.value })}><option value="">Select Subject</option>{seeSubjects.map((subject) => <option key={subject.id} value={subject.id}>{subject.code} - {subject.name}</option>)}</select>
             <input className={inputClass} placeholder="SEE / 100" value={seeForm.see} onChange={(e) => setSeeForm({ ...seeForm, see: e.target.value })} />
             <button className="ew-btn-secondary">Save SEE</button>
@@ -185,8 +185,8 @@ export default function AdminUsersPage() {
             <select className={inputClass} value={seeBranchId} onChange={(e) => setSeeBranchId(e.target.value)}>
               {catalog.departments.map((department) => <option key={department.id} value={department.id}>{department.code} - {department.name}</option>)}
             </select>
-            <div className="rounded-[24px] border border-coral/15 bg-roseglass/70 px-4 py-3 text-sm text-dusk">Current branch filter: <span className="font-semibold">{selectedStudentDepartment?.code} - {selectedStudentDepartment?.name}</span></div>
-            <p className="text-sm text-dusk/75">Rows are validated for branch scope and SEE eligibility before marks are written.</p>
+            <div className="rounded-[24px] border border-coral/15 bg-roseglass px-4 py-3 text-sm text-dusk">Current branch filter: <span className="font-semibold">{selectedStudentDepartment?.code} - {selectedStudentDepartment?.name}</span></div>
+            <p className="text-sm text-dusk/70">Rows are validated for branch scope and SEE eligibility before marks are written.</p>
             <input className={inputClass} type="file" accept=".xlsx" onChange={(e) => setSeeUploadFile(e.target.files?.[0] || null)} />
             <button className="ew-btn-primary" onClick={submitSeeBulk}>Upload SEE Marks</button>
           </div>

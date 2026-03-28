@@ -17,9 +17,9 @@ This file reflects the current `backend/seed.py` dataset.
 
 ## Student Quick Login Examples
 
-- `studentaarav@example.com` / `Student@123`
-- `studentom@example.com` / `Student@123`
-- `studentdeep@example.com` / `Student@123`
+- `studentaaravcse@example.com` / `Student@123`
+- `studentomece@example.com` / `Student@123`
+- `studentdeepme@example.com` / `Student@123`
 
 ## Departments / Branches
 
@@ -69,7 +69,7 @@ The seeded data is intentionally varied so analytics look believable:
 - HOD password is always `hod@123`
 - Faculty emails follow: `{firstname}{dept}@example.com`
 - Faculty password is always `Faculty@123`
-- Student emails follow: `student{firstname}@example.com`
+- Student emails follow: `student{firstname}{dept}@example.com`
 - Student password is always `Student@123`
 
 ## Seeded Section Mapping
@@ -119,7 +119,7 @@ The seeded data is intentionally varied so analytics look believable:
 
 ### Student
 
-- `studentaarav@example.com`
+- `studentaaravcse@example.com`
 
 ## Full Named Reference
 
@@ -144,7 +144,7 @@ The seeded data is intentionally varied so analytics look believable:
 
 | Department | Section | Name | Email |
 | --- | --- | --- | --- |
-| CSE | A | Aarav Sharma | `studentaarav@example.com` |
-| CSE | C | Rohan Verma | `studentrohan@example.com` |
-| ECE | A | Om Prakash | `studentom@example.com` |
-| ME | B | Deep Patel | `studentdeep@example.com` |
+| CSE | A | Aarav Sharma | `studentaaravcse@example.com` |
+| CSE | C | Rohan Verma | `studentrohancse@example.com` |
+| ECE | A | Om Prakash | `studentomece@example.com` |
+| ME | B | Deep Patel | `studentdeepme@example.com` |

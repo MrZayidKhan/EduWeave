@@ -1,6 +1,6 @@
 export default function LeaderboardCard({ title, items = [] }) {
   return (
-    <div className="rounded-[28px] border border-white/70 bg-white/75 p-5 shadow-panel backdrop-blur">
+    <div className="rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-panel backdrop-blur">
       <p className="text-sm font-semibold text-ink">{title}</p>
       <div className="mt-4 space-y-3">
         {items.length ? items.map((item, index) => (

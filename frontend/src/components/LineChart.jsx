@@ -11,7 +11,7 @@ export default function LineChart({ title, items = [], stroke = '#0f766e' }) {
   })
 
   return (
-    <div className="rounded-[28px] border border-white/70 bg-white/75 p-5 shadow-panel backdrop-blur">
+    <div className="rounded-[28px] border border-white/70 bg-white/80 p-5 shadow-panel backdrop-blur">
       <p className="text-sm font-semibold text-ink">{title}</p>
       <svg viewBox={`0 0 ${width} ${height}`} className="mt-4 h-48 w-full">
         <path d={`M ${points.map((point) => `${point.x} ${point.y}`).join(' L ')}`} fill="none" stroke={stroke} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
