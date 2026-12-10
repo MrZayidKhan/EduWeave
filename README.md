@@ -54,13 +54,13 @@ The full request flow and repository map are documented in [docs/architecture.md
 
 ## Team contribution split
 
-The hardest cross-cutting work belongs to **MrZayidKhan**: backend architecture, authentication and authorization, academic rule enforcement, database relationships, bulk-upload validation, analytics/reporting integration, and release integration across the stack.
+The hardest cross-cutting work belongs to **MrZayidKhan**: backend architecture, authentication and authorization design, core academic rule enforcement, database relationships, cross-role integration, and release hardening. The backend was collaborative as well, with each teammate owning a focused slice alongside their frontend work.
 
 | Team member | Contribution area |
 | --- | --- |
-| JU Sujan | React application shell, role-based navigation, responsive UI, and animated cards/charts |
-| Jayanthi P | Faculty attendance workflow, internal-mark entry, Excel upload flows, and validation/error states |
-| Khushi Nandan | Admin/HOD/student experiences, analytics/report views, seeded demo data, documentation, and demo QA |
+| JU Sujan | React application shell, role-based navigation, responsive UI, animated cards/charts, plus API client integration and protected-route/auth session wiring |
+| Jayanthi P | Faculty attendance workflow, internal-mark entry, Excel upload flows, validation/error states, plus the faculty routers/services and attendance/marks rule integration |
+| Khushi Nandan | Admin/HOD/student experiences, analytics/report views, seeded demo data, documentation, and demo QA, plus admin/student endpoint support, analytics/report integration, and seed-data verification |
 
 The final integration, debugging, and release hardening were shared activities.
 
