@@ -19,6 +19,8 @@ EduWeave is a full-stack academic management system for attendance, internal ass
 - JWT authentication
 - openpyxl for Excel uploads
 
+SQLite is the zero-config local default. PostgreSQL is supported through the optional `backend/requirements-postgres.txt` driver.
+
 ### Frontend
 
 - React with Vite

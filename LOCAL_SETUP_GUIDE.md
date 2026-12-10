@@ -46,6 +46,12 @@ DATABASE_URL=postgresql+psycopg2://postgres:your_password@localhost:5432/eduweav
 JWT_SECRET=replace-with-a-long-random-secret
 ```
 
+Install the optional PostgreSQL driver from `backend`:
+
+```powershell
+python -m pip install -r requirements-postgres.txt
+```
+
 ## Demo accounts
 
 The seed script creates demo accounts for each role. The complete list is in [SEEDED_DATA.md](./SEEDED_DATA.md).

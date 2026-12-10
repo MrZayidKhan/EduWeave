@@ -1,0 +1,2 @@
+# Install this after requirements.txt only when DATABASE_URL uses PostgreSQL.
+psycopg2-binary==2.9.10
