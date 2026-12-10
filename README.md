@@ -1,5 +1,11 @@
 # EduWeave
 
+> A role-based academic operations platform for attendance, internal assessment, SEE eligibility, results, analytics, and reporting.
+
+[![CI](https://github.com/MrZayidKhan/EduWeave/actions/workflows/ci.yml/badge.svg)](https://github.com/MrZayidKhan/EduWeave/actions/workflows/ci.yml)
+
+EduWeave was built as a hackathon project by **JU Sujan, Jayanthi P, Khushi Nandan, and MrZayidKhan**. It turns fragmented college academic workflows into one auditable workspace for admins, HODs, faculty, and students.
+
 EduWeave is a full-stack academic management system for attendance, internal assessments, ABA, SEE marks, eligibility control, pass/fail computation, SGPA/CGPA visibility, reporting, analytics, audit logging, and role-based workflows.
 
 ## Tech Stack
@@ -41,6 +47,20 @@ Frontend responsibilities:
 - inline alerts and clean error messaging
 - analytics visualization
 - report download actions
+
+The full request flow and repository map are documented in [docs/architecture.md](./docs/architecture.md).
+
+## Team contribution split
+
+The hardest cross-cutting work belongs to **MrZayidKhan**: backend architecture, authentication and authorization, academic rule enforcement, database relationships, bulk-upload validation, analytics/reporting integration, and release integration across the stack.
+
+| Team member | Contribution area |
+| --- | --- |
+| JU Sujan | React application shell, role-based navigation, responsive UI, and animated cards/charts |
+| Jayanthi P | Faculty attendance workflow, internal-mark entry, Excel upload flows, and validation/error states |
+| Khushi Nandan | Admin/HOD/student experiences, analytics/report views, seeded demo data, documentation, and demo QA |
+
+The final integration, debugging, and release hardening were shared activities.
 
 ## Academic Rules Implemented
 
@@ -292,8 +312,8 @@ See [SEEDED_DATA.md](./SEEDED_DATA.md) for more seeded examples and naming patte
 
 The seeded dataset includes:
 - 3 departments
-- 2 sections per department
-- 3 subjects per department
+- 3 sections per department
+- 4 subjects per department
 - 1 HOD per department
 - multiple faculty members per department
 - multiple students per section
@@ -314,16 +334,15 @@ Detailed setup is documented in [LOCAL_SETUP_GUIDE.md](./LOCAL_SETUP_GUIDE.md).
 
 ### Quick start summary
 
-1. Set up Python 3.10 virtual environment in `backend`
-2. Install backend dependencies
-3. Configure PostgreSQL and create database `eduweave`
-4. Copy `backend/.env.example` to `backend/.env`
-5. Run `python seed.py`
-6. Start backend with `uvicorn app.main:app --reload`
-7. Install frontend dependencies in `frontend`
-8. Copy `frontend/.env.example` to `frontend/.env`
-9. Run `npm run dev`
-10. Open `http://127.0.0.1:5173`
+1. Create a Python virtual environment in `backend`
+2. Install backend dependencies and copy `backend/.env.example` to `backend/.env`
+3. Run `python seed.py` (SQLite is the default, so PostgreSQL is optional for local development)
+4. Start the backend with `uvicorn app.main:app --reload`
+5. Install frontend dependencies with `npm ci`
+6. Copy `frontend/.env.example` to `frontend/.env`
+7. Run `npm run dev` and open `http://127.0.0.1:5173`
+
+See [LOCAL_SETUP_GUIDE.md](./LOCAL_SETUP_GUIDE.md) for the complete commands.
 
 ## Judge Demo Flow
 
@@ -353,3 +372,18 @@ Detailed setup is documented in [LOCAL_SETUP_GUIDE.md](./LOCAL_SETUP_GUIDE.md).
 - HOD analytics page: `frontend/src/pages/hod/HodAnalyticsPage.jsx`
 - Faculty analytics page: `frontend/src/pages/faculty/FacultyAnalyticsPage.jsx`
 - Student dashboard: `frontend/src/pages/student/StudentDashboard.jsx`
+
+## Verification and CI
+
+The repository includes GitHub Actions in `.github/workflows/ci.yml`. It compiles the Python backend and runs a production Vite build on every push to `main` and every pull request.
+
+Local checks:
+
+```powershell
+python -m compileall -q backend
+cd frontend
+npm ci
+npm run build
+```
+
+The frontend includes animated gradient surfaces, role-specific cards, charts, alerts, and Framer Motion transitions. Add captured screenshots or a short GIF under `docs/media/` after running the seeded demo if you want a visual gallery on GitHub; the architecture diagram stays editable in Mermaid at [docs/architecture.md](./docs/architecture.md).

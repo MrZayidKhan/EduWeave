@@ -55,8 +55,10 @@ export default function LoginPage() {
             </select>
           </div>
           <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
-            <input value={email} onChange={(e) => setEmail(e.target.value)} className="ew-input" />
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="ew-input" />
+            <label className="sr-only" htmlFor="login-email">Email address</label>
+            <input id="login-email" autoComplete="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="ew-input" />
+            <label className="sr-only" htmlFor="login-password">Password</label>
+            <input id="login-password" autoComplete="current-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="ew-input" />
             {error ? <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-600">{error}</p> : null}
             <button disabled={submitting} className="ew-btn-primary w-full">{submitting ? 'Signing in...' : 'Login'}</button>
           </form>
