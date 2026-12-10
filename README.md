@@ -1,3 +1,5 @@
+![EduWeave animated project header](docs/assets/readme-header.svg)
+
 # EduWeave
 
 > A role-based academic operations platform for attendance, internal assessment, SEE eligibility, results, analytics, and reporting.
@@ -299,16 +301,9 @@ Headers:
 Endpoint:
 - `POST /faculty/attendance/upload`
 
-## Demo Credentials
+## Local demo accounts
 
-- Admin: `admin@eduweave.com` / `Admin@123`
-- CSE HOD: `csehod@example.com` / `hod@123`
-- ECE HOD: `ecehod@example.com` / `hod@123`
-- ME HOD: `mehod@example.com` / `hod@123`
-- Faculty example: `arjuncse@example.com` / `Faculty@123`
-- Student example: `studentaaravcse@example.com` / `Student@123`
-
-See [SEEDED_DATA.md](./SEEDED_DATA.md) for more seeded examples and naming patterns.
+The seed data creates accounts for administrators, department heads, faculty, and students. See [SEEDED_DATA.md](./SEEDED_DATA.md) for the seed account reference. Use these accounts only in your local demo environment.
 
 ## Seeded Data Overview
 
