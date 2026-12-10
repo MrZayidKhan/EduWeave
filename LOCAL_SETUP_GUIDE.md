@@ -4,7 +4,7 @@ EduWeave is easiest to run locally with SQLite. PostgreSQL remains supported by 
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.10 or 3.11
 - Node.js 20+ (LTS recommended)
 
 ## 1. Start the backend
